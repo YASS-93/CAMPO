@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Campo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#EEF1F2">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Campo</h1>
+  <button class="ghost" id="export">Exportar todo</button>
+</header>
+<nav id="tabs" aria-label="Secciones"></nav>
+<main id="view"></main>
+<button id="fab" aria-label="Añadir" hidden>+</button>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h2 id="dlg-title">Nuevo cliente</h2>
+    <label>Nombre<input name="nombre" required autocomplete="off"></label>
+    <label>Dirección<input name="direccion" autocomplete="off"></label>
+    <label>Persona de contacto<input name="contacto" autocomplete="off"></label>
+    <label>Teléfono<input name="telefono" type="tel" autocomplete="off"></label>
+    <label>Central instalada<input name="central" placeholder="Ej.: Tecnoalarm EV 10-50" autocomplete="off"></label>
+    <label>Notas<textarea name="notas" rows="4"></textarea></label>
+    <div class="actions">
+      <button type="submit" class="primary">Guardar</button>
+      <button type="button" id="cancel">Cancelar</button>
+      <button type="button" id="del" class="danger" hidden>Eliminar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
