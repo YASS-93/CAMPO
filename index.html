@@ -8,13 +8,16 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Campo">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#EEF1F2">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0C151C">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header>
-  <h1>Campo</h1>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#13212B" stroke="#27404F" stroke-width="2"/><circle cx="24" cy="24" r="14" fill="none" stroke="#E7EEF2" stroke-width="2.5" opacity=".9"/><circle class="led" cx="24" cy="24" r="7" fill="#FF4B2B"/></svg>
+    <div><h1>Campo</h1><p class="sub">Sistemas de seguridad</p></div>
+  </div>
   <button class="ghost" id="export">Exportar todo</button>
 </header>
 <nav id="tabs" aria-label="Secciones"></nav>
@@ -36,6 +39,33 @@
       <button type="button" id="del" class="danger" hidden>Eliminar</button>
     </div>
   </form>
+</dialog>
+
+<dialog id="dlg-visita">
+  <form id="form-visita" method="dialog">
+    <h2 id="dlg-visita-title">Nueva visita</h2>
+    <label>Cliente<select name="clienteId"></select></label>
+    <label>Fecha<input name="fecha" type="date" required></label>
+    <label>Motivo<input name="motivo" autocomplete="off" placeholder="Ej.: Revisión trimestral"></label>
+    <label>Trabajo realizado<textarea name="trabajo" rows="4"></textarea></label>
+    <label>Pendiente<textarea name="pendiente" rows="3"></textarea></label>
+    <div class="thumbs" id="thumbs"></div>
+    <label>Añadir fotos<input type="file" id="fotos-input" accept="image/*" multiple></label>
+    <div class="actions">
+      <button type="submit" class="primary">Guardar</button>
+      <button type="button" id="cancel-visita">Cancelar</button>
+      <button type="button" id="del-visita" class="danger" hidden>Eliminar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="viewer">
+  <img id="vimg" alt="">
+  <p id="vinfo"></p>
+  <div class="actions">
+    <button type="button" id="vclose" class="primary">Cerrar</button>
+    <button type="button" id="vdel" class="danger">Eliminar</button>
+  </div>
 </dialog>
 
 <script src="app.js"></script>
